@@ -629,7 +629,7 @@ function HybridAStar:run(start, goal, turnRadius, allowReverse, constraints, hit
     while self.openList:size() > 0 and self.iterations < self.maxIterations do
         -- yield after the configured iterations or after 20 ms
         self.iterationsSinceYield = self.iterationsSinceYield + 1
-        if (self.iterationsSinceYield % self.yieldAfter == 0 or readIntervalTimerMs(self.timer) > 20) then
+        if (self.iterationsSinceYield % self.yieldAfter == 0 or readIntervalTimerMs(self.timer) > (g_dedicatedServer ~= nil and 8 or 20)) then
             self.yields = self.yields + 1
             closeIntervalTimer(self.timer)
             -- if we had the coroutine package, we would coursePlayCoroutine.yield(false) here
