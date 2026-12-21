@@ -105,7 +105,7 @@ function CpAIWorker:onLoadFinished()
 end
 
 function CpAIWorker:onLeaveVehicle(wasEntered)
-    if wasEntered then
+    if wasEntered and not self.isDeleting and not self.isDeleted then
         CpJobSyncOnLeaveEvent.sendEvent(self)
     end
 end
