@@ -135,7 +135,8 @@ function CourseGeneratorSettingsEvent:readStream(streamId, connection)
 	self.vehicle = NetworkUtil.readNodeObject(streamId)
 	CourseGeneratorSettingsEvent.debug(self.vehicle, "readStream")
 	local name = streamReadString(streamId)
-	local setting = self.vehicle:getCourseGeneratorSettings()[name]
+	local settings = self.vehicle:getCourseGeneratorSettings()
+	local setting = settings[name] or settings.vineSettings[name]
 	setting:readStream(streamId, connection)
 	self:run(connection, setting);
 end
