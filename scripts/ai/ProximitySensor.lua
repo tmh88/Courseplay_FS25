@@ -261,8 +261,20 @@ function ProximitySensorPack:callForAllSensors(func, ...)
 end
 
 function ProximitySensorPack:update()
+    -- Dedicated server: if the last scan was clear, wait 80 ms before scanning again
+    if g_dedicatedServer ~= nil and self.nextScanTime ~= nil and g_time < self.nextScanTime then
+        return
+    end
 
     self:callForAllSensors(ProximitySensor.update)
+
+    -- Anything in range, or a single-ray sensor: keep scanning at the normal rate
+    self.nextScanTime = #self.sensors > 1 and g_time + 80 or nil
+    for _, sensor in ipairs(self.sensors) do
+        if sensor:getClosestObjectDistance() < math.huge then
+            self.nextScanTime = nil
+        end
+    end
 
     -- show the position of the pack
     if CpDebug:isChannelActive(CpDebug.DBG_TRAFFIC, self.vehicle) then
