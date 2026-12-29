@@ -1539,6 +1539,10 @@ function AIDriveStrategyCombineCourse:handleCombinePipe(dt)
     if self:updatePipeWorkRecovery() then
         return
     end
+    if self.pipeController:isDischargingToObject() and not self.pipeController:isEmpty() then
+        -- grain is going into a trailer, don't close the pipe even if the pipe trigger lost the trailer
+        self.forcePipeOpen:set(true, 3000)
+    end
     -- don't open the pipe while turning or driving to self unload
     -- open it when there's a trailer in range or when AutoDrive wants us to open it
     if self:isPipeOpenEnabled() and (self:isAGoodTrailerInRange() or self:isAutoDriveWaitingForPipe()) then
