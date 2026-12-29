@@ -189,6 +189,13 @@ function PipeController:isFillableTrailerInRange()
             end
         end
     end
+    -- the pipe trigger can lose a trailer that is right under the pipe, so also check what the pipe is aiming at
+    if not self:isAutoAimPipe() then
+        local trailer = self:getDischargeObject()
+        if trailer and trailer.getFillUnits and (myFillType == FillType.UNKNOWN or FillLevelUtil.canLoadTrailer(trailer, myFillType)) then
+            return true, trailer
+        end
+    end
     return false
 end
 
