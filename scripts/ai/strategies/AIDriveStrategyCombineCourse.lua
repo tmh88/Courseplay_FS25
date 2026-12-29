@@ -1338,6 +1338,10 @@ function AIDriveStrategyCombineCourse:isFuelSaveAllowed()
         -- Disables Fuel save, when a trailer is under the pipe.
         return false
     end
+    if self:isAutoDriveWaitingForPipe() then
+        -- an AutoDrive unloader is coming, it can't be loaded with the engine off
+        return false
+    end
     --- Enables fuel save, while waiting for the rain to stop.
     if self.combine:getIsThreshingDuringRain() then
         return true
